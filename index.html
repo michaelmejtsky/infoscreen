@@ -182,7 +182,12 @@
   <div id="statusDebug">Statusdiagnose wird geladen …</div>
 
   <script>
-    const APP_URL =
+    const HYBRID_DEFAULT = false;
+    const HYBRID_URL = "https://infoscreen.michael-mejtsky.workers.dev/";
+    const routeParams = new URLSearchParams(window.location.search);
+    const hybridSelected = routeParams.get("legacy") !== "1" &&
+      (HYBRID_DEFAULT || routeParams.get("hybrid") === "1");
+    const APP_URL = hybridSelected ? HYBRID_URL :
       "https://script.google.com/macros/s/AKfycbzXEPgwDEjn6iX5Vf73-kyX3g7D0pQtiygkP4xT6wQ7FZb0kplB_6JnCWO0a68zmAkL/exec";
 
     const GLOBAL_STATUS_URL =
